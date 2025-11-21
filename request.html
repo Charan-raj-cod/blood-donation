@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blood Request</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="donor.html">Register as Donor</a>
+    <a href="request.html" class="active">Request Blood</a>
+    <a href="tracker.html">Tracker</a>
+  </nav>
+  <main>
+    <h2>Request for Blood</h2>
+    <form id="requestForm">
+      <input name="name" placeholder="Your Name" required>
+      <select name="bloodGroup" required>
+        <option value="">Blood Group Needed</option>
+        <option>A+</option><option>A-</option>
+        <option>B+</option><option>B-</option>
+        <option>O+</option><option>O-</option>
+        <option>AB+</option><option>AB-</option>
+      </select>
+      <input name="contact" placeholder="Contact Number" required>
+      <input name="location" placeholder="City/Location" required>
+      <input name="urgency" placeholder="Urgency (e.g. Immediate)" required>
+      <button type="submit">Submit Request</button>
+    </form>
+    <div id="requestMsg"></div>
+  </main>
+  <script>
+    document.getElementById('requestForm').onsubmit = function(e) {
+      e.preventDefault();
+      const fd = new FormData(document.getElementById('requestForm'));
+      const request = {};
+      for (let [k, v] of fd.entries()) { request[k] = v; }
+      let requests = JSON.parse(localStorage.getItem('requests')||'[]');
+      requests.push(request);
+      localStorage.setItem('requests', JSON.stringify(requests));
+      document.getElementById('requestMsg').textContent = "Blood request submitted!";
+      document.getElementById('requestForm').reset();
+    };
+  </script>
+</body>
+</html>

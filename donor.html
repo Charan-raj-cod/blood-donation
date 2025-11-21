@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Donor Registration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="donor.html" class="active">Register as Donor</a>
+    <a href="request.html">Request Blood</a>
+    <a href="tracker.html">Tracker</a>
+  </nav>
+  <main>
+    <h2>Register as a Donor</h2>
+    <form id="donorForm">
+      <input name="name" placeholder="Full Name" required>
+      <input name="age" type="number" placeholder="Age" required min="18" max="65">
+      <select name="bloodGroup" required>
+        <option value="">Blood Group</option>
+        <option>A+</option><option>A-</option>
+        <option>B+</option><option>B-</option>
+        <option>O+</option><option>O-</option>
+        <option>AB+</option><option>AB-</option>
+      </select>
+      <input name="contact" placeholder="Contact Number" required>
+      <input name="location" placeholder="City/Location" required>
+      <button type="submit">Register</button>
+    </form>
+    <div id="donorMsg"></div>
+  </main>
+  <script>
+    document.getElementById('donorForm').onsubmit = function(e) {
+      e.preventDefault();
+      const fd = new FormData(document.getElementById('donorForm'));
+      const donor = {};
+      for (let [k, v] of fd.entries()) { donor[k] = v; }
+      let donors = JSON.parse(localStorage.getItem('donors')||'[]');
+      donors.push(donor);
+      localStorage.setItem('donors', JSON.stringify(donors));
+      document.getElementById('donorMsg').textContent = "Thank you for registering as a donor!";
+      document.getElementById('donorForm').reset();
+    };
+  </script>
+</body>
+</html>

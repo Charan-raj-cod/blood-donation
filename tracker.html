@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blood Donor & Request Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="donor.html">Register as Donor</a>
+    <a href="request.html">Request Blood</a>
+    <a href="tracker.html" class="active">Tracker</a>
+  </nav>
+  <main>
+    <h2>All Donors</h2>
+    <table id="donorTable">
+      <thead>
+        <tr>
+          <th>Name</th><th>Age</th><th>Blood Group</th><th>Contact</th><th>Location</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <h2>All Blood Requests</h2>
+    <table id="requestTable">
+      <thead>
+        <tr>
+          <th>Name</th><th>Blood Group</th><th>Contact</th><th>Location</th><th>Urgency</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </main>
+  <script>
+    // Render Donors
+    let donors = JSON.parse(localStorage.getItem('donors')||'[]');
+    const donorBody = document.querySelector("#donorTable tbody");
+    donors.forEach(d =>
+      donorBody.innerHTML += `<tr>
+        <td>${d.name}</td><td>${d.age}</td><td>${d.bloodGroup}</td><td>${d.contact}</td><td>${d.location}</td>
+      </tr>`
+    );
+    // Render Requests
+    let requests = JSON.parse(localStorage.getItem('requests')||'[]');
+    const requestBody = document.querySelector("#requestTable tbody");
+    requests.forEach(r =>
+      requestBody.innerHTML += `<tr>
+        <td>${r.name}</td><td>${r.bloodGroup}</td><td>${r.contact}</td><td>${r.location}</td><td>${r.urgency}</td>
+      </tr>`
+    );
+  </script>
+</body>
+</html>
